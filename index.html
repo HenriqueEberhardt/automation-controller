@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel de Automações</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+
+    <aside class="sidebar">
+      <div class="brand">Automações</div>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" role="tab" data-tab="automacoes" aria-selected="true">Automações</button>
+        <button class="tab" role="tab" data-tab="execucoes" aria-selected="false">Execuções</button>
+        <button class="tab" role="tab" data-tab="erros" aria-selected="false">
+          Erros <span class="badge" id="errors-badge">0</span>
+        </button>
+        <button class="tab" role="tab" data-tab="config" aria-selected="false">Configurações</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+
+      <!-- ABA: AUTOMAÇÕES -->
+      <section class="panel is-active" id="tab-automacoes" role="tabpanel">
+        <header class="panel-head">
+          <h1>Automações</h1>
+          <button class="btn btn-primary" id="btn-nova">Nova automação</button>
+        </header>
+        <div class="grid" id="automations-list">
+          <!-- cards gerados via JS -->
+          <article class="card">
+            <div class="card-top">
+              <h2>Exemplo: backup diário</h2>
+              <span class="status status-ok">Ativa</span>
+            </div>
+            <p class="muted">Última execução: hoje, 03:00</p>
+            <div class="card-actions">
+              <button class="btn">Executar agora</button>
+              <button class="btn btn-ghost">Pausar</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ABA: EXECUÇÕES -->
+      <section class="panel" id="tab-execucoes" role="tabpanel">
+        <header class="panel-head"><h1>Execuções</h1></header>
+        <div class="empty">Nenhuma execução registrada ainda.</div>
+      </section>
+
+      <!-- ABA: ERROS -->
+      <section class="panel" id="tab-erros" role="tabpanel">
+        <header class="panel-head">
+          <h1>Erros</h1>
+          <button class="btn btn-ghost" id="btn-limpar">Marcar todos como resolvidos</button>
+        </header>
+
+        <div class="summary" id="errors-summary">
+          <div class="summary-item"><strong id="count-open">0</strong><span>abertos</span></div>
+          <div class="summary-item"><strong id="count-24h">0</strong><span>nas últimas 24 h</span></div>
+          <div class="summary-item"><strong id="count-resolved">0</strong><span>resolvidos</span></div>
+        </div>
+
+        <div class="toolbar">
+          <label class="field">
+            <span>Automação</span>
+            <select id="filter-automation"><option value="">Todas</option></select>
+          </label>
+          <label class="field">
+            <span>Gravidade</span>
+            <select id="filter-severity">
+              <option value="">Todas</option>
+              <option value="critical">Crítico</option>
+              <option value="error">Erro</option>
+              <option value="warning">Aviso</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Situação</span>
+            <select id="filter-status">
+              <option value="open">Abertos</option>
+              <option value="resolved">Resolvidos</option>
+              <option value="">Todos</option>
+            </select>
+          </label>
+          <label class="field field-grow">
+            <span>Buscar</span>
+            <input type="search" id="filter-search" placeholder="Mensagem, código ou automação">
+          </label>
+        </div>
+
+        <!-- Aqui você injeta os erros: use o template abaixo -->
+        <ul class="error-list" id="errors-list" aria-live="polite"></ul>
+
+        <div class="empty" id="errors-empty">
+          Nenhum erro encontrado. Quando uma automação falhar, ela aparece aqui.
+        </div>
+
+        <!-- Template de um item de erro -->
+        <template id="error-item-template">
+          <li class="error-item" data-severity="error">
+            <div class="error-main">
+              <div class="error-title">
+                <span class="severity" data-role="severity">Erro</span>
+                <strong data-role="automation">Nome da automação</strong>
+              </div>
+              <p class="error-message" data-role="message">Mensagem do erro</p>
+              <p class="muted" data-role="meta">Código · data e hora</p>
+            </div>
+            <div class="error-actions">
+              <button class="btn btn-ghost" data-action="details">Detalhes</button>
+              <button class="btn" data-action="retry">Tentar de novo</button>
+              <button class="btn btn-ghost" data-action="resolve">Resolver</button>
+            </div>
+            <pre class="error-stack" data-role="stack" hidden></pre>
+          </li>
+        </template>
+      </section>
+
+      <!-- ABA: CONFIGURAÇÕES -->
+      <section class="panel" id="tab-config" role="tabpanel">
+        <header class="panel-head"><h1>Configurações</h1></header>
+        <div class="empty">Em breve.</div>
+      </section>
+
+    </main>
+  </div>
+  <script src="js/api.js"></script>
+  <script src="js/automations.js"></script>
+  <script src="js/errors.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
